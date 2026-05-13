@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Topjobs Scraper API Demo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css" integrity="sha512-Nhsc0YzH0S3h166t5Q+q4ad3pQ8W1bGv7HJz8fQf5qM0PC5xFzU3joT6M4q7glMxJ/SVEtP6M3c7Nfe3j5tYdg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 0; padding: 0; background: #f7f8fb; color: #1f2937; }
+      .container { max-width: 1024px; margin: 0 auto; padding: 24px; }
+      header { margin-bottom: 24px; }
+      h1 { margin-bottom: 8px; font-size: 2rem; }
+      p { line-height: 1.6; }
+      .controls { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0; }
+      select, input, button { padding: 10px 12px; font-size: 1rem; border: 1px solid #cbd5e1; border-radius: 8px; background: white; }
+      button { cursor: pointer; background: #2563eb; color: white; border-color: #2563eb; }
+      button:disabled { opacity: 0.6; cursor: not-allowed; }
+      .jobs { display: grid; gap: 16px; }
+      .job-card { background: white; border: 1px solid #e2e8f0; border-radius: 18px; padding: 20px; box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08); display: grid; gap: 14px; transition: opacity 0.3s ease; }
+      .job-card.applied-job { opacity: 0.7; background: #f0fdf4; }
+      .job-card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+      .job-card h2 { margin: 0; font-size: 1.3rem; line-height: 1.2; }
+      .job-card h3 { margin: 0; font-size: 1rem; color: #475569; font-weight: 500; }
+      .job-card p { margin: 0; color: #334155; }
+      .badge { display: inline-flex; align-items: center; justify-content: center; padding: 6px 12px; font-size: 0.85rem; font-weight: 700; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em; }
+      .badge-open { background: #dcfce7; color: #166534; }
+      .badge-closed { background: #fee2e2; color: #991b1b; }
+      .badge-unknown { background: #e2e8f0; color: #334155; }
+      .badge-applied { background: #d1fae5; color: #065f46; }
+      .job-card-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; color: #475569; font-size: 0.95rem; }
+      .job-card-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .job-card-actions a { color: #2563eb; text-decoration: none; font-weight: 600; }
+      .job-card-actions a:hover { text-decoration: underline; }
+      .job-card-actions .apply-btn { padding: 8px 14px; font-size: 0.9rem; background: #10b981; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; transition: background 0.2s ease; }
+      .job-card-actions .apply-btn:hover { background: #059669; }
+      .change-history { margin: 10px 0; padding: 12px; background: #f9fafb; border-radius: 8px; border-left: 4px solid #2563eb; }
+      .change-history summary { cursor: pointer; font-weight: 600; color: #1f2937; }
+      .change-history ul { margin: 8px 0 0 0; padding-left: 20px; }
+      .change-history li { color: #475569; font-size: 0.9rem; margin: 4px 0; }
+      .change-diff { margin-top: 4px; font-size: 0.9rem; color: #334155; }
+      .info-box { margin-bottom: 12px; padding: 14px 16px; border-radius: 14px; background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+      .badge-info { background: #e0f2fe; color: #0369a1; }
+      .badge-new { background: #fef9c3; color: #92400e; }
+      .badge-change { background: #ede9fe; color: #5b21b6; }
+      pre { background: #f1f5f9; padding: 12px; overflow-x: auto; border-radius: 12px; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Topjobs.lk Jobs API</h1>
+        <p>Use the API below to fetch job listings from Topjobs by functional area code.</p>
+      </header>
+
+      <div class="controls">
+        <label>
+          Functional area:
+          <select id="faSelect">
+            <option value="SDQ" selected>SDQ — Software/Database/QA/Web/Graphics/GIS</option>
+            <option value="HNS">HNS — Hospitality/Hotel/Tourism</option>
+            <option value="ACA">ACA — Academic/Teaching</option>
+            <option value="COM">COM — Commerce</option>
+            <option value="HRF">HRF — Human Resources</option>
+          </select>
+        </label>
+        <label>
+          Status:
+          <select id="statusSelect">
+            <option value="ALL">ALL</option>
+            <option value="OPEN">OPEN</option>
+            <option value="CLOSED">CLOSED</option>
+          </select>
+        </label>
+        <label>
+          Opening:
+          <select id="openingSelect">
+            <option value="ALL">ALL</option>
+            <option value="TODAY">Today</option>
+            <option value="YESTERDAY">Yesterday</option>
+          </select>
+        </label>
+        <button id="fetchButton">Load jobs</button>
+      </div>
+
+      <div id="info" class="info-box">Tracking changes locally in your browser using the job reference number as the ID.</div>
+      <div id="status" role="status"></div>
+      <div id="jobs" class="jobs"></div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
