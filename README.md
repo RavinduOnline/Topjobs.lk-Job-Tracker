@@ -6,6 +6,12 @@ A lightweight Node.js API that fetches Topjobs.lk job listings by functional are
 
 This project exposes a simple endpoint for retrieving Topjobs job listings by functional area (`fa`) and status (`jst`). It is useful for job seekers and developers who want to track job opportunities, monitor listing changes, and build application tracking workflows using Topjobs.lk data.
 
+## Screenshots
+
+![Topjobs Job Tracker screenshot 1](Screenshot-1.png)
+
+![Topjobs Job Tracker screenshot 2](Screenshot-2.png)
+
 ## Features
 
 - `GET /api/jobs?fa=<functionalArea>&jst=<status>`
