@@ -1,0 +1,34 @@
+{
+  "sourceUrl": "https://www.topjobs.lk/applicant/vacancybyfunctionalarea.jsp?FA=SDQ&jst=OPEN",
+  "category": "Software Development OPEN",
+  "requestedOpeningFilter": "ALL",
+  "jobCount": 2,
+  "jobs": [
+    {
+      "index": "1",
+      "ref": "JD-1234",
+      "title": "Software Engineer",
+      "employer": "Acme Tech",
+      "description": "Develop and maintain web applications.",
+      "openingDate": "2026-05-12",
+      "openingTime": "09:00",
+      "closingDate": "2026-06-12",
+      "town": "Colombo",
+      "status": "OPEN",
+      "detailUrl": "https://www.topjobs.lk/employer/JobAdvertismentServlet?rid=...&ac=...&jc=...&ec=...&pg=applicant/vacancybyfunctionalarea.jsp"
+    },
+    {
+      "index": "2",
+      "ref": "JD-5678",
+      "title": "Frontend Developer",
+      "employer": "Island Solutions",
+      "description": "Build user interfaces and improve web performance.",
+      "openingDate": "2026-05-10",
+      "openingTime": "10:00",
+      "closingDate": "2026-06-15",
+      "town": "Kandy",
+      "status": "OPEN",
+      "detailUrl": "https://www.topjobs.lk/employer/JobAdvertismentServlet?rid=...&ac=...&jc=...&ec=...&pg=applicant/vacancybyfunctionalarea.jsp"
+    }
+  ]
+}

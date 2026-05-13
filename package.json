@@ -2,6 +2,8 @@
   "name": "topjobs-api",
   "version": "0.1.0",
   "private": true,
+  "description": "Node.js API that returns Topjobs.lk job listings by functional area code.",
+  "license": "MIT",
   "scripts": {
     "start": "node server.js"
   },
